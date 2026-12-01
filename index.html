@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canady Bohra Limca &amp; Ice Gola | Clifton, Karachi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;      /* Deep Teal */
+      --primary-dark: #0b4f4a;
+      --accent: #f59e0b;       /* Citrus Amber */
+      --accent-light: #fef3c7;
+      --fresh: #84cc16;        /* Zesty Lime */
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --radius: 14px;
+      --shadow: 0 10px 30px -5px rgba(15, 118, 110, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn-nav {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0b4f4a 0%, #0f766e 60%, #115e59 100%);
+      color: #fff;
+      padding: 5.5rem 1.5rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: #fef3c7;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e7e5e4;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1c1917;
+      font-weight: 700;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #fbbf24;
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.95rem;
+    }
+
+    .hero-stat:last-child {
+      border-bottom: none;
+    }
+
+    .hero-stat span:first-child {
+      color: #d6d3d1;
+    }
+
+    .hero-stat span:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-kicker {
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Menu / Specialties Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: var(--primary);
+    }
+
+    /* About & Corporate Registration */
+    .about-section {
+      background: #f5f5f4;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .compliance-box {
+      background: var(--surface);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .compliance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compliance-header h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .verified-badge {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .reg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .reg-table td {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .reg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .reg-table td:first-child {
+      color: var(--muted);
+      font-weight: 600;
+      width: 45%;
+    }
+
+    .reg-table td:last-child {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Location & Contact */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .info-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-item p {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+      border-radius: 12px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      border: 1px solid #99f6e4;
+    }
+
+    .map-placeholder h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .map-placeholder p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      max-width: 340px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1c1917;
+      color: #a8a29e;
+      padding: 3rem 1.5rem 2rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #292524;
+    }
+
+    .footer-brand h4 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .about-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-name">CANADY BOHRA</span>
+        <span class="brand-tag">Limca &amp; Ice Gola</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#specialties">Specialties</a></li>
+          <li><a href="#about">Our Heritage</a></li>
+          <li><a href="#registration">Company Profile</a></li>
+          <li><a href="#visit" class="btn-nav">Visit Clifton</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">Serving Refreshment Near Boat Basin, Karachi</div>
+        <h1>Authentic <span>Bohra Limca</span> &amp; Classic Hand-Crafted <span>Ice Gola</span></h1>
+        <p>
+          Experience Karachi’s beloved fizzy citrus cooler and richly flavored shaved ice desserts—crafted with pure ingredients, bold coastal zest, and timeless hospitality in the heart of Clifton.
+        </p>
+        <div class="hero-actions">
+          <a href="#specialties" class="btn-primary">Explore Our Menu</a>
+          <a href="#visit" class="btn-outline">Find Our Location</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Official Business Snapshot</h3>
+        <div class="hero-stat">
+          <span>Registered Entity</span>
+          <span>Canady Bohra Limca &amp; Ice Gola</span>
+        </div>
+        <div class="hero-stat">
+          <span>Entity Type</span>
+          <span>Registered Company</span>
+        </div>
+        <div class="hero-stat">
+          <span>FBR Reg. No.</span>
+          <span>0354187</span>
+        </div>
+        <div class="hero-stat">
+          <span>Incorporation No.</span>
+          <span>757954187</span>
+        </div>
+        <div class="hero-stat">
+          <span>Flagship District</span>
+          <span>Block 5, Clifton, Karachi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialties Section -->
+  <section id="specialties">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Signature Refreshments</span>
+        <h2>Made to Beat the Karachi Heat</h2>
+        <p>Every glass and gola is prepared fresh to order using traditional recipes, balanced spices, and premium house-made syrups.</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="card">
+          <div class="card-icon">&#127819;</div>
+          <h3>Classic Canady Bohra Limca</h3>
+          <p>Our signature sparkling lemon-lime refresher infused with roasted cumin, black salt, and freshly squeezed citrus.</p>
+          <span class="pill">House Bestseller</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">&#127847;</div>
+          <h3>Royal Malai &amp; Rabri Ice Gola</h3>
+          <p>Finely shaved ice layered with vibrant fruit syrups, topped generously with thick cream, rabri, and crushed nuts.</p>
+          <span class="pill">Rich &amp; Creamy</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">&#127826;</div>
+          <h3>Kala Khatta &amp; Tamarind Gola</h3>
+          <p>Tangy, sweet, and spiced to perfection with authentic jamun and tamarind extracts finished with a dash of chaat masala.</p>
+          <span class="pill">Tangy Favorite</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">&#129380;</div>
+          <h3>Mint Ginger Fizz Cooler</h3>
+          <p>Crushed garden mint, fresh ginger juice, and chilled soda blended for an instant, invigorating coastal pick-me-up.</p>
+          <span class="pill">100% Fresh</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Official Credentials -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-text">
+        <span class="section-kicker">Quality &amp; Trust</span>
+        <h2>A Proudly Registered Karachi Refreshment Brand</h2>
+        <p>
+          Located at Hashoo Terrace in Block 5 Clifton—just moments from Boat Basin—<strong>Canady Bohra Limca &amp; Ice Gola</strong> brings authentic street-style refreshment into a clean, family-friendly, and professionally managed hospitality setting.
+        </p>
+        <p>
+          We operate with full corporate transparency and strict hygiene standards, serving families, food enthusiasts, and late-night Karachi diners with consistent flavor and quality.
+        </p>
+      </div>
+
+      <div id="registration" class="compliance-box">
+        <div class="compliance-header">
+          <h3>Corporate &amp; Tax Registration</h3>
+          <span class="verified-badge">FBR Registered</span>
+        </div>
+        <table class="reg-table">
+          <tr>
+            <td>Business Name</td>
+            <td>CANADY BOHRA LIMCA &amp; ICE GOLA</td>
+          </tr>
+          <tr>
+            <td>Type of Person</td>
+            <td>Company</td>
+          </tr>
+          <tr>
+            <td>Activity Type</td>
+            <td>Business</td>
+          </tr>
+          <tr>
+            <td>FBR Registration No.</td>
+            <td>0354187</td>
+          </tr>
+          <tr>
+            <td>Incorporation No.</td>
+            <td>757954187</td>
+          </tr>
+          <tr>
+            <td>Registration Date</td>
+            <td>29-July-2025</td>
+          </tr>
+          <tr>
+            <td>Tax Office</td>
+            <td>CRO Karachi</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Us Section -->
+  <section id="visit">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Visit Us</span>
+        <h2>Clifton, Karachi</h2>
+        <p>Stop by for an evening treat near Boat Basin or connect with us for private events and bulk catering.</p>
+      </div>
+
+      <div class="location-grid">
+        <div>
+          <div class="info-item">
+            <h4>Flagship Address</h4>
+            <p>Block 5, Khayaban-e-Roomi, Clifton Hashoo Terrace, Near Boat Basin, Karachi, 74200, Pakistan</p>
+          </div>
+          <div class="info-item">
+            <h4>Opening Hours</h4>
+            <p>Daily: 3:00 PM – 1:30 AM</p>
+          </div>
+          <div class="info-item">
+            <h4>Catering &amp; Corporate Inquiries</h4>
+            <p>Available for weddings, corporate gatherings, and private parties across Karachi.</p>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <h3>Hashoo Terrace, Block 5 Clifton</h3>
+          <p>Conveniently situated on Khayaban-e-Roomi right next to the Boat Basin food street.</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Hashoo+Terrace+Block+5+Clifton+Karachi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>CANADY BOHRA LIMCA &amp; ICE GOLA</h4>
+        <p>Block 5 Khayaban-e-Roomi, Clifton Hashoo Terrace, Near Boat Basin, Karachi 74200.</p>
+      </div>
+      <div>
+        <p><strong>FBR Registration No:</strong> 0354187</p>
+        <p><strong>Incorporation No:</strong> 757954187 | <strong>CRO Karachi</strong></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025–2026 Canady Bohra Limca &amp; Ice Gola. All rights reserved.</span>
+      <span>Karachi, Pakistan</span>
+    </div>
+  </footer>
+
+</body>
+</html>
